@@ -1,0 +1,64 @@
+## 관리
+1. [Dear Carmate ERD 설계]()
+
+2. [기술 스택 및 협업 도구]()
+---
+
+## 협업규칙
+1. [개발 규칙]()
+
+2. [Issue 작성 가이드]()
+---
+
+## Prisma
+1. [User 모델]()
+
+2. [Session 모델]()
+
+3. [PointTransaction 모델]()
+
+4. [Store 모델]()
+
+5. [FavoriteStore 모델]()
+
+6. [Cart 모델]()
+
+7. [CartItem 모델]()
+
+8. [Product 모델]()
+
+9. [Category 모델]()
+
+10. [Stock 모델]()
+
+11. [StockSize 모델]()
+
+12. [Order 모델]()
+
+13. [Payment 모델]()
+
+14. [OrderItem 모델]()
+
+15. [Notification 모델]()
+
+16. [Review 모델]()
+
+17. [Inquiry 모델]()
+
+18. [Answer 모델]()
+---
+
+## Handler
+1. [Controller method]()
+
+---
+
+## Middleware
+1. [LoggerMiddleware]()
+
+---
+
+## Test
+1. [Unit test]()
+
+2. [E2E test]()
