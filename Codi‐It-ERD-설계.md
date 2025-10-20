@@ -1,240 +1,237 @@
 ```mermaid
 erDiagram
 
-  User ||--o| Store : "owns (1 ↔ 0..1)"
-  User ||--o{ Session : "has"
-  User ||--o{ FavoriteStore : "favorites"
-  User ||--o| Cart : "has (1 ↔ 0..1)"
-  User ||--o{ Order : "places"
-  User ||--o{ Review : "writes"
-  User ||--o{ Inquiry : "asks"
-  User ||--o{ Answer : "answers"
-  User ||--o{ PointTransaction : "point logs"
-  User ||--o{ Notification : "receives"
+  User ||--o| Store : owns
+  User ||--o{ Session : has
+  User ||--o{ FavoriteStore : favorites
+  User ||--o| Cart : has
+  User ||--o{ Order : places
+  User ||--o{ Review : writes
+  User ||--o{ Inquiry : asks
+  User ||--o{ Answer : answers
+  User ||--o{ PointTransaction : point_logs
+  User ||--o{ Notification : receives
 
-  Store ||--o{ FavoriteStore : "by users"
-  Store ||--o{ Product : "has"
-  Store ||--o{ Order : "gets"
-  Store ||--o{ Notification : "has"
+  Store ||--o{ FavoriteStore : by_users
+  Store ||--o{ Product : has
+  Store ||--o{ Order : gets
+  Store ||--o{ Notification : has
 
-  Cart ||--o{ CartItem : "contains"
-  CartItem }o--|| Product : "for"
-  CartItem }o--|| StockSize : "size"
+  Cart ||--o{ CartItem : contains
+  CartItem }o--|| Product : for
+  CartItem }o--|| StockSize : size
 
-  Product ||--o{ Stock : "has"
-  Product }o--|| Category : "belongs to"
-  Product ||--o{ Review : "has"
-  Product ||--o{ Inquiry : "has"
-  Product ||--o{ CartItem : "in carts"
-  Product ||--o{ OrderItem : "in orders"
-  Product ||--o{ Notification : "notifies"
+  Product ||--o{ Stock : has
+  Product }o--|| Category : belongs_to
+  Product ||--o{ Review : has
+  Product ||--o{ Inquiry : has
+  Product ||--o{ CartItem : in_carts
+  Product ||--o{ OrderItem : in_orders
+  Product ||--o{ Notification : notifies
 
-  Stock }o--|| Product : "of"
-  Stock }o--|| StockSize : "size"
+  Stock }o--|| Product : of
+  Stock }o--|| StockSize : size
 
-  Order }o--|| User : "by"
-  Order }o--|| Store : "from"
-  Order ||--o{ OrderItem : "includes"
-  Order ||--o{ PointTransaction : "point logs"
-  Order ||--o| Payment : "has (1 ↔ 0..1)"
-  Order ||--o{ Notification : "notifies"
+  Order }o--|| User : by
+  Order }o--|| Store : from
+  Order ||--o{ OrderItem : includes
+  Order ||--o{ PointTransaction : point_logs
+  Order ||--o| Payment : has
+  Order ||--o{ Notification : notifies
 
-  Payment }o--|| Order : "for"
+  Payment }o--|| Order : for
 
-  Notification }o--|| User : "to"
-  Notification }o--|| Product : "about"
-  Notification }o--|| Inquiry : "about"
-  Notification }o--|| Order : "about"
-  Notification }o--|| Store : "about"
+  Notification }o--|| User : to
+  Notification }o--|| Product : about
+  Notification }o--|| Inquiry : about
+  Notification }o--|| Order : about
+  Notification }o--|| Store : about
 
-  Review }o--|| User : "by"
-  Review }o--|| Product : "for"
+  Review }o--|| User : by
+  Review }o--|| Product : for
 
-  Inquiry }o--|| User : "by"
-  Inquiry }o--|| Product : "for"
-  Inquiry ||--o| Answer : "has (1 ↔ 0..1)"
-  Inquiry ||--o{ Notification : "notifies"
+  Inquiry }o--|| User : by
+  Inquiry }o--|| Product : for
+  Inquiry ||--o| Answer : has
+  Inquiry ||--o{ Notification : notifies
 
-  Answer }o--|| User : "by"
-  Answer }o--|| Inquiry : "to"
+  Answer }o--|| User : by
+  Answer }o--|| Inquiry : to
 
-  PointTransaction }o--|| User : "for"
-  PointTransaction }o--|| Order : "refers"
+  PointTransaction }o--|| User : for
+  PointTransaction }o--|| Order : refers
 
-  FavoriteStore }o--|| User : "user"
-  FavoriteStore }o--|| Store : "store"
+  FavoriteStore }o--|| User : user
+  FavoriteStore }o--|| Store : store
 
-  Category ||--o{ Product : "has"
+  Category ||--o{ Product : has
 
-  StockSize ||--o{ Stock : "has"
-  StockSize ||--o{ CartItem : "used by"
+  StockSize ||--o{ Stock : has
+  StockSize ||--o{ CartItem : used_by
 
   User {
-    String id PK
-    String email UNIQUE
-    String passwordHash
-    String type  "UserType enum"
-    Int    points
-    String gradeLevel "GradeLevel enum"
-    DateTime createdAt
-    DateTime updatedAt
-    DateTime deletedAt
+    string id PK
+    string email
+    string passwordHash
+    string type
+    int    points
+    string gradeLevel
+    date   createdAt
+    date   updatedAt
+    date   deletedAt
   }
 
   Session {
-    String id PK
-    String userId FK
-    String refreshToken UNIQUE
-    DateTime expiresAt
-    DateTime createdAt
+    string id PK
+    string userId FK
+    string refreshToken
+    date   expiresAt
+    date   createdAt
   }
 
   Store {
-    String id PK
-    String sellerId UNIQUE FK
-    String name
-    String address
-    String phoneNumber
-    DateTime createdAt
-    DateTime updatedAt
+    string id PK
+    string sellerId FK
+    string name
+    string address
+    string phoneNumber
+    date   createdAt
+    date   updatedAt
   }
 
   FavoriteStore {
-    String id PK
-    String userId FK
-    String storeId FK
-    DateTime createdAt
-    "UNIQUE(userId,storeId)"
+    string id PK
+    string userId FK
+    string storeId FK
+    date   createdAt
   }
 
   Cart {
-    String id PK
-    String buyerId UNIQUE FK
-    Int quantity
-    DateTime createdAt
-    DateTime updatedAt
+    string id PK
+    string buyerId FK
+    int    quantity
+    date   createdAt
+    date   updatedAt
   }
 
   CartItem {
-    String id PK
-    String cartId FK
-    String productId FK
-    String sizeId FK
-    Int quantity
-    DateTime createdAt
-    DateTime updatedAt
-    "UNIQUE(cartId,productId,sizeId)"
+    string id PK
+    string cartId FK
+    string productId FK
+    string sizeId FK
+    int    quantity
+    date   createdAt
+    date   updatedAt
   }
 
   Product {
-    String id PK
-    String storeId FK
-    String categoryId FK
-    String name
-    Int price
-    Int discountPrice
-    Int discountRate
-    DateTime discountStartTime
-    DateTime discountEndTime
-    Int sales
-    DateTime createdAt
-    DateTime updatedAt
+    string id PK
+    string storeId FK
+    string categoryId FK
+    string name
+    int    price
+    int    discountPrice
+    int    discountRate
+    date   discountStartTime
+    date   discountEndTime
+    int    sales
+    date   createdAt
+    date   updatedAt
   }
 
   Category {
-    String id PK
-    String name UNIQUE "CategoryType enum"
+    string id PK
+    string name
   }
 
   Stock {
-    String id PK
-    String productId FK
-    String sizeId FK
-    Int quantity
+    string id PK
+    string productId FK
+    string sizeId FK
+    int    quantity
   }
 
   StockSize {
-    String id PK
-    String name
+    string id PK
+    string name
   }
 
   Order {
-    String id PK
-    String userId FK
-    String storeId FK
-    Int subtotal
-    Int totalQuantity
-    Int usePoint
-    Int totalPrice
-    String status "OrderStatus enum"
-    DateTime createdAt
-    DateTime updatedAt
+    string id PK
+    string userId FK
+    string storeId FK
+    int    subtotal
+    int    totalQuantity
+    int    usePoint
+    int    totalPrice
+    string status
+    date   createdAt
+    date   updatedAt
   }
 
   Payment {
-    String id PK
-    String orderId UNIQUE FK
-    Int price
-    String status "PaymentStatus enum"
-    DateTime createdAt
+    string id PK
+    string orderId FK
+    int    price
+    string status
+    date   createdAt
   }
 
   OrderItem {
-    String id PK
-    String orderId FK
-    String productId FK
-    Int quantity
-    Int price
+    string id PK
+    string orderId FK
+    string productId FK
+    int    quantity
+    int    price
   }
 
   Notification {
-    String id PK
-    String userId FK
-    String type "NotificationType enum"
-    String productId FK
-    String inquiryId FK
-    String orderId FK
-    String storeId FK
-    Boolean isRead
-    DateTime readAt
-    DateTime createdAt
-    DateTime updatedAt
-    "UNIQUE(userId,type,productId,inquiryId,orderId,storeId)"
+    string  id PK
+    string  userId FK
+    string  type
+    string  productId FK
+    string  inquiryId FK
+    string  orderId FK
+    string  storeId FK
+    boolean isRead
+    date    readAt
+    date    createdAt
+    date    updatedAt
   }
 
   Review {
-    String id PK
-    String userId FK
-    String productId FK
-    Int rating
-    DateTime createdAt
-    DateTime updatedAt
+    string id PK
+    string userId FK
+    string productId FK
+    int    rating
+    date   createdAt
+    date   updatedAt
   }
 
   Inquiry {
-    String id PK
-    String userId FK
-    String productId FK
-    String status "AnswerStatus enum"
-    Boolean isSecret
-    DateTime createdAt
-    DateTime updatedAt
+    string  id PK
+    string  userId FK
+    string  productId FK
+    string  status
+    boolean isSecret
+    date    createdAt
+    date    updatedAt
   }
 
   Answer {
-    String id PK
-    String userId FK
-    String inquiryId UNIQUE FK
-    DateTime createdAt
-    DateTime updatedAt
+    string id PK
+    string userId FK
+    string inquiryId FK
+    date   createdAt
+    date   updatedAt
   }
 
   PointTransaction {
-    String id PK
-    String userId FK
-    String orderId FK
-    Int delta
-    String reason
-    DateTime createdAt
+    string id PK
+    string userId FK
+    string orderId FK
+    int    delta
+    string reason
+    date   createdAt
   }
 ```
