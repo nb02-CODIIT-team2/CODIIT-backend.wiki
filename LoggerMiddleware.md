@@ -4,7 +4,7 @@
 ---
 
 ## 2. 파일 위치
-- src/common/middleware/logger.middleware.ts
+- `src/common/middleware/logger.middleware.ts`
 ---
 
 ## 3. 구현 내용
