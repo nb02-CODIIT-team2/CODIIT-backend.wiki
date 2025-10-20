@@ -1,5 +1,5 @@
 ## 관리
-1. [Dear Carmate ERD 설계]()
+1. [Dear Carmate ERD 설계](https://github.com/nb02-CODIIT-team2/CODIIT-backend/wiki/Codi%E2%80%90It-ERD-%EC%84%A4%EA%B3%84)
 
 2. [기술 스택 및 협업 도구]()
 ---
