@@ -54,7 +54,7 @@
 ---
 
 ## Middleware
-1. [LoggerMiddleware]()
+1. [LoggerMiddleware](https://github.com/nb02-CODIIT-team2/CODIIT-backend/wiki/LoggerMiddleware)
 
 ---
 
