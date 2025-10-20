@@ -1,179 +1,238 @@
----
-config:
-  layout: dagre
----
 erDiagram
-%%{ init: { 'themeVariables': { 'fontSize': '100px'}} }%%
-    User {
-      string id PK
-      string name
-      string email UK
-      string passwordHash
-      string type "UserType (BUYER/SELLER)"
-      string image
-      int    points "default 0"
-      string gradeLevel "GradeLevel (GREEN/ORANGE/RED/BLACK/VIP)"
-      datetime createdAt
-      datetime updatedAt
-      datetime deletedAt
-    }
-    Session {
-      string id PK
-      string userId FK
-      string refreshToken UK
-      datetime expiresAt
-      datetime createdAt
-    }
-    PointTransaction {
-      string id PK
-      string userId FK
-      int    delta
-      string reason
-      string orderId FK
-      datetime createdAt
-    }
-    Store {
-      string id PK
-      string name
-      string address
-      string detailAddress
-      string phoneNumber
-      string content
-      string image
-      datetime createdAt
-      datetime updatedAt
-      string sellerId FK,UK
-    }
-    FavoriteStore {
-      string id PK
-      string storeId FK
-      string userId FK
-      datetime createdAt
-      "UK(userId, storeId)"
-    }
-    Cart {
-      string id PK
-      string buyerId FK,UK
-      int    quantity "default 0"
-      datetime createdAt
-      datetime updatedAt
-    }
-    CartItem {
-      string id PK
-      string cartId FK
-      string productId FK
-      string sizeId FK
-      int    quantity
-      datetime createdAt
-      datetime updatedAt
-      "UK(cartId, productId, sizeId)"
-    }
-    Product {
-      string id PK
-      string storeId FK
-      string name
-      string content
-      string image
-      int    price
-      int    discountPrice
-      int    discountRate
-      datetime discountStartTime
-      datetime discountEndTime
-      int    sales "default 0"
-      datetime createdAt
-      datetime updatedAt
-      string categoryId FK
-    }
-    Category {
-      string id PK
-      string name "CategoryType (TOP/BOTTOM/DRESS/OUTER/SKIRT/SHOES/ACC)"
-    }
-    Stock {
-      string id PK
-      string productId FK
-      string sizeId FK
-      int    quantity
-    }
-    StockSize {
-      string id PK
-      string name
-    }
-    "Order" {
-      string id PK
-      string userId FK
-      string storeId FK
-      int    totalPrice
-      string status "OrderStatus (COMPLETEDPAYMENT/CANCELED/PROCESSING/SHIPPED)"
-      datetime createdAt
-      datetime updatedAt
-    }
-    OrderItem {
-      string id PK
-      string orderId FK
-      string productId FK
-      int    quantity
-      int    price
-    }
-    Notification {
-      string id PK
-      string userId FK
-      string type "NotificationType (ORDER_UPDATE/PROMOTION/SYSTEM_ALERT)"
-      string message
-      boolean isRead "default false"
-      datetime createdAt
-    }
-    Review {
-      string id PK
-      string content
-      int    rating
-      datetime createdAt
-      datetime updatedAt
-      string userId FK
-      string productId FK
-    }
-    Inquiry {
-      string id PK
-      string title
-      string content
-      string status "AnswerStatus (WaitingAnswer/CompletedAnswer)"
-      boolean isSecret "default false"
-      datetime createdAt
-      datetime updatedAt
-      string userId FK
-      string productId FK
-    }
-    Answer {
-      string id PK
-      string content
-      datetime createdAt
-      datetime updatedAt
-      string userId FK
-      string inquiryId FK
-    }
-    User ||--o{ Session : "has"
-    User ||--o| Store : "owns (SELLER)"
-    User ||--o{ FavoriteStore : "favorites"
-    User ||--o{ Notification : "receives"
-    User ||--o| Cart : "owns"
-    User ||--o{ "Order" : "places"
-    User ||--o{ Review : "writes"
-    User ||--o{ Inquiry : "asks"
-    User ||--o{ Answer : "answers"
-    User ||--o{ PointTransaction : "points logs"
-    Store ||--o{ FavoriteStore : "is favored"
-    Store ||--o{ Product : "lists"
-    Store ||--o{ "Order" : "receives"
-    Cart ||--o{ CartItem : "contains"
-    CartItem }o--|| Product : "for"
-    CartItem }o--|| StockSize : "size"
-    Product ||--o{ Stock : "has"
-    Product }o--|| Category : "in"
-    Product ||--o{ Review : "reviews"
-    Product ||--o{ Inquiry : "inquiries"
-    Product ||--o{ OrderItem : "ordered"
-    Product ||--o{ CartItem : "in carts"
-    Stock }o--|| StockSize : "size of"
-    Stock }o--|| Product : "of"
-    "Order" ||--o{ OrderItem : "has items"
-    "Order" ||--o{ PointTransaction : "point logs"
-    Inquiry ||--o{ Answer : "replies"
+
+  User ||--o| Store : "owns (1 ↔ 0..1)"
+  User ||--o{ Session : "has"
+  User ||--o{ FavoriteStore : "favorites"
+  User ||--o| Cart : "has (1 ↔ 0..1)"
+  User ||--o{ Order : "places"
+  User ||--o{ Review : "writes"
+  User ||--o{ Inquiry : "asks"
+  User ||--o{ Answer : "answers"
+  User ||--o{ PointTransaction : "point logs"
+  User ||--o{ Notification : "receives"
+
+  Store ||--o{ FavoriteStore : "by users"
+  Store ||--o{ Product : "has"
+  Store ||--o{ Order : "gets"
+  Store ||--o{ Notification : "has"
+
+  Cart ||--o{ CartItem : "contains"
+  CartItem }o--|| Product : "for"
+  CartItem }o--|| StockSize : "size"
+
+  Product ||--o{ Stock : "has"
+  Product }o--|| Category : "belongs to"
+  Product ||--o{ Review : "has"
+  Product ||--o{ Inquiry : "has"
+  Product ||--o{ CartItem : "in carts"
+  Product ||--o{ OrderItem : "in orders"
+  Product ||--o{ Notification : "notifies"
+
+  Stock }o--|| Product : "of"
+  Stock }o--|| StockSize : "size"
+
+  Order }o--|| User : "by"
+  Order }o--|| Store : "from"
+  Order ||--o{ OrderItem : "includes"
+  Order ||--o{ PointTransaction : "point logs"
+  Order ||--o| Payment : "has (1 ↔ 0..1)"
+  Order ||--o{ Notification : "notifies"
+
+  Payment }o--|| Order : "for"
+
+  Notification }o--|| User : "to"
+  Notification }o--|| Product : "about"
+  Notification }o--|| Inquiry : "about"
+  Notification }o--|| Order : "about"
+  Notification }o--|| Store : "about"
+
+  Review }o--|| User : "by"
+  Review }o--|| Product : "for"
+
+  Inquiry }o--|| User : "by"
+  Inquiry }o--|| Product : "for"
+  Inquiry ||--o| Answer : "has (1 ↔ 0..1)"
+  Inquiry ||--o{ Notification : "notifies"
+
+  Answer }o--|| User : "by"
+  Answer }o--|| Inquiry : "to"
+
+  PointTransaction }o--|| User : "for"
+  PointTransaction }o--|| Order : "refers"
+
+  FavoriteStore }o--|| User : "user"
+  FavoriteStore }o--|| Store : "store"
+
+  Category ||--o{ Product : "has"
+
+  StockSize ||--o{ Stock : "has"
+  StockSize ||--o{ CartItem : "used by"
+
+  User {
+    String id PK
+    String email UNIQUE
+    String passwordHash
+    String type  "UserType enum"
+    Int    points
+    String gradeLevel "GradeLevel enum"
+    DateTime createdAt
+    DateTime updatedAt
+    DateTime deletedAt
+  }
+
+  Session {
+    String id PK
+    String userId FK
+    String refreshToken UNIQUE
+    DateTime expiresAt
+    DateTime createdAt
+  }
+
+  Store {
+    String id PK
+    String sellerId UNIQUE FK
+    String name
+    String address
+    String phoneNumber
+    DateTime createdAt
+    DateTime updatedAt
+  }
+
+  FavoriteStore {
+    String id PK
+    String userId FK
+    String storeId FK
+    DateTime createdAt
+    "UNIQUE(userId,storeId)"
+  }
+
+  Cart {
+    String id PK
+    String buyerId UNIQUE FK
+    Int quantity
+    DateTime createdAt
+    DateTime updatedAt
+  }
+
+  CartItem {
+    String id PK
+    String cartId FK
+    String productId FK
+    String sizeId FK
+    Int quantity
+    DateTime createdAt
+    DateTime updatedAt
+    "UNIQUE(cartId,productId,sizeId)"
+  }
+
+  Product {
+    String id PK
+    String storeId FK
+    String categoryId FK
+    String name
+    Int price
+    Int discountPrice
+    Int discountRate
+    DateTime discountStartTime
+    DateTime discountEndTime
+    Int sales
+    DateTime createdAt
+    DateTime updatedAt
+  }
+
+  Category {
+    String id PK
+    String name UNIQUE "CategoryType enum"
+  }
+
+  Stock {
+    String id PK
+    String productId FK
+    String sizeId FK
+    Int quantity
+  }
+
+  StockSize {
+    String id PK
+    String name
+  }
+
+  Order {
+    String id PK
+    String userId FK
+    String storeId FK
+    Int subtotal
+    Int totalQuantity
+    Int usePoint
+    Int totalPrice
+    String status "OrderStatus enum"
+    DateTime createdAt
+    DateTime updatedAt
+  }
+
+  Payment {
+    String id PK
+    String orderId UNIQUE FK
+    Int price
+    String status "PaymentStatus enum"
+    DateTime createdAt
+  }
+
+  OrderItem {
+    String id PK
+    String orderId FK
+    String productId FK
+    Int quantity
+    Int price
+  }
+
+  Notification {
+    String id PK
+    String userId FK
+    String type "NotificationType enum"
+    String productId FK
+    String inquiryId FK
+    String orderId FK
+    String storeId FK
+    Boolean isRead
+    DateTime readAt
+    DateTime createdAt
+    DateTime updatedAt
+    "UNIQUE(userId,type,productId,inquiryId,orderId,storeId)"
+  }
+
+  Review {
+    String id PK
+    String userId FK
+    String productId FK
+    Int rating
+    DateTime createdAt
+    DateTime updatedAt
+  }
+
+  Inquiry {
+    String id PK
+    String userId FK
+    String productId FK
+    String status "AnswerStatus enum"
+    Boolean isSecret
+    DateTime createdAt
+    DateTime updatedAt
+  }
+
+  Answer {
+    String id PK
+    String userId FK
+    String inquiryId UNIQUE FK
+    DateTime createdAt
+    DateTime updatedAt
+  }
+
+  PointTransaction {
+    String id PK
+    String userId FK
+    String orderId FK
+    Int delta
+    String reason
+    DateTime createdAt
+  }
