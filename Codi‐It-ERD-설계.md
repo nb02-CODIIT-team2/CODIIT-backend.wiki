@@ -1,3 +1,4 @@
+```mermaid
 erDiagram
 
   User ||--o| Store : owns
@@ -233,3 +234,4 @@ erDiagram
     string reason
     date   createdAt
   }
+```
