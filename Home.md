@@ -5,7 +5,7 @@
 ---
 
 ## 협업규칙
-1. [개발 규칙]()
+1. [개발 규칙](https://github.com/nb02-CODIIT-team2/CODIIT-backend/wiki/%EA%B0%9C%EB%B0%9C-%EA%B7%9C%EC%B9%99)
 
 2. [Issue 작성 가이드]()
 ---
