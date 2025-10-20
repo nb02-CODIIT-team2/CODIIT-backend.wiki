@@ -1,6 +1,4 @@
-erDiagram
-
-  User ||--o| Store : "owns (1 ↔ 0..1)"
+User ||--o| Store : "owns (1 ↔ 0..1)"
   User ||--o{ Session : "has"
   User ||--o{ FavoriteStore : "favorites"
   User ||--o| Cart : "has (1 ↔ 0..1)"
