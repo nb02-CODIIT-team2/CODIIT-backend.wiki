@@ -1,7 +1,7 @@
 ## 관리
 1. [Codi‐It ERD 설계](https://github.com/nb02-CODIIT-team2/CODIIT-backend/wiki/Codi%E2%80%90It-ERD-%EC%84%A4%EA%B3%84)
 
-2. [기술 스택 및 협업 도구]()
+2. [기술 스택 및 협업 도구](https://github.com/nb02-CODIIT-team2/CODIIT-backend/wiki/%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D-%EB%B0%8F-%ED%98%91%EC%97%85-%EB%8F%84%EA%B5%AC/_edit)
 ---
 
 ## 협업규칙
