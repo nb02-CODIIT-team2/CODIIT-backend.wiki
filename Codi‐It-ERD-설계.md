@@ -1,3 +1,7 @@
+---
+config:
+  layout: dagre
+---
 erDiagram
 %%{ init: { 'themeVariables': { 'fontSize': '100px'}} }%%
     User {
