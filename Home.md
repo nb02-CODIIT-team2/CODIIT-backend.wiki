@@ -59,7 +59,7 @@
 ---
 
 ## Test
-1. Unit test
+1. **Unit test**
 
    1-1. [Users Unit test](https://github.com/nb02-CODIIT-team2/CODIIT-backend/wiki/Users-Unit-test)
 
@@ -89,4 +89,30 @@
 
 ---
 
-2. E2E test
+2. **E2E test**
+
+   2-1. [Users E2E test]()
+
+   2-2. [Session E2E test]()
+
+   2-3. [Point E2E test]()
+
+   2-4. [Store E2E test]()
+
+   2-5. [Cart E2E test]()
+
+   2-6. [Product E2E test]()
+
+   2-7. [Stock E2E test]()
+
+   2-8. [Order E2E test]()
+
+   2-9. [Payment E2E test]()
+
+   2-10. [Notification E2E test]()
+
+   2-11. [Review E2E test]()
+
+   2-12. [Inquiry E2E test]()
+
+   2-13. [Answer E2E test]()
