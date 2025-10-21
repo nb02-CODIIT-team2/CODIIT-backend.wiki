@@ -11,7 +11,7 @@
 ---
 
 ## Prisma
-1. [User 모델]()
+1. [User 모델](https://github.com/nb02-CODIIT-team2/CODIIT-backend/wiki/%5BPrisma%5D-User)
 
 2. [Session 모델]()
 
