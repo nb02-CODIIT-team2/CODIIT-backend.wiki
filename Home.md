@@ -10,42 +10,42 @@
 2. [Issue 작성 가이드](https://github.com/nb02-CODIIT-team2/CODIIT-backend/wiki/Issue-%EC%9E%91%EC%84%B1-%EA%B0%80%EC%9D%B4%EB%93%9C)
 ---
 
-## Prisma
-1. [User 모델](https://github.com/nb02-CODIIT-team2/CODIIT-backend/wiki/%5BPrisma%5D-User)
+## API
+1. [User API](https://github.com/nb02-CODIIT-team2/CODIIT-backend/wiki/%5BPrisma%5D-User)
 
-2. [Session 모델]()
+2. [Session API]()
 
-3. [PointTransaction 모델]()
+3. [PointTransaction API]()
 
-4. [Store 모델]()
+4. [Store API]()
 
-5. [FavoriteStore 모델]()
+5. [FavoriteStore API]()
 
-6. [Cart 모델]()
+6. [Cart API]()
 
-7. [CartItem 모델]()
+7. [CartItem API]()
 
-8. [Product 모델]()
+8. [Product API]()
 
-9. [Category 모델]()
+9. [Category API]()
 
-10. [Stock 모델]()
+10. [Stock API]()
 
-11. [StockSize 모델]()
+11. [StockSize API]()
 
-12. [Order 모델]()
+12. [Order API]()
 
-13. [Payment 모델]()
+13. [Payment API]()
 
-14. [OrderItem 모델]()
+14. [OrderItem API]()
 
-15. [Notification 모델]()
+15. [Notification API]()
 
-16. [Review 모델]()
+16. [Review API]()
 
-17. [Inquiry 모델]()
+17. [Inquiry API]()
 
-18. [Answer 모델]()
+18. [Answer API]()
 ---
 
 ## Handler
