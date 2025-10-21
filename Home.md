@@ -60,7 +60,8 @@
 
 ## Test
 1. Unit test
-1-1. [Users Unit test]()
+
+1-1. [Users Unit test](https://github.com/nb02-CODIIT-team2/CODIIT-backend/wiki/Users-Unit-test)
 2-2. [Users Unit test]()
 1-1. [Users Unit test]()
 1-1. [Users Unit test]()
@@ -74,4 +75,7 @@
 1-1. [Users Unit test]()
 1-1. [Users Unit test]()
 1-1. [Users Unit test]()
-2. [E2E test]()
+
+---
+
+2. E2E test
