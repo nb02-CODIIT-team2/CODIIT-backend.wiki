@@ -10,7 +10,7 @@
 2. [Issue 작성 가이드](https://github.com/nb02-CODIIT-team2/CODIIT-backend/wiki/Issue-%EC%9E%91%EC%84%B1-%EA%B0%80%EC%9D%B4%EB%93%9C)
 ---
 
-## API
+## 주요 기능 API
 1. [User API](https://github.com/nb02-CODIIT-team2/CODIIT-backend/wiki/%5BPrisma%5D-User)
 
 2. [Session API]()
