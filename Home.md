@@ -7,7 +7,7 @@
 ## 협업규칙
 1. [개발 규칙](https://github.com/nb02-CODIIT-team2/CODIIT-backend/wiki/%EA%B0%9C%EB%B0%9C-%EA%B7%9C%EC%B9%99)
 
-2. [Issue 작성 가이드]()
+2. [Issue 작성 가이드](https://github.com/nb02-CODIIT-team2/CODIIT-backend/wiki/Issue-%EC%9E%91%EC%84%B1-%EA%B0%80%EC%9D%B4%EB%93%9C)
 ---
 
 ## Prisma
