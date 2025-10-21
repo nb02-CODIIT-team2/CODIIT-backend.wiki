@@ -66,3 +66,19 @@ enum UserType {
 - 설명: 회원 탈퇴 
 - 예시:
 <img width="649" height="564" alt="회원탈퇴n" src="https://github.com/user-attachments/assets/0c5c75b2-6247-4574-91b0-62b9e0c89740" />
+
+---
+
+## 3. 참고 & 주의사항
+
+   ### 3-1. 보안·인증
+   - 모든 보호 엔드포인트는 Bearer JWT 필요. Authorization: Bearer <token>.
+   - 토큰 탈취 대비 짧은 만료 + 리프레시 토큰(httpOnly, Secure) 권장.
+   - 비밀번호는 BCrypt 등 강력 해시로 저장. 평문/복호화 금지.
+   - 응답에 passwordHash 등 민감정보 포함 금지.
+   
+
+   ### 3-2. 권한·접근 제어
+   - 기본 권한: BUYER. 판매 기능은 SELLER만 사용 가능.
+   - 본인 소유 데이터만 접근(예: /users/me/*). 타 계정 접근 시 403.
+   - 관리자가 아닌 한 type, points, grade, deletedAt 등 서버 제어 필드 수정 불가.
