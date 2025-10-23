@@ -13,9 +13,9 @@
 ## 주요 기능 API
 1. [User API](https://github.com/nb02-CODIIT-team2/CODIIT-backend/wiki/%5BPrisma%5D-User)
 
-2. [Session API]()
+2. [Session API](https://github.com/nb02-CODIIT-team2/CODIIT-backend/wiki/%5BPrisma%5D-Session)
 
-3. [PointTransaction API]()
+3. [PointTransaction API](https://github.com/nb02-CODIIT-team2/CODIIT-backend/wiki/%5BPrisma%5D-Points)
 
 4. [Store API]()
 
