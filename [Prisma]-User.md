@@ -1,4 +1,4 @@
-## 1. Users API 문서 (기반 스키마: User, UserType)
+## 1. User API 문서 (기반 스키마: User, UserType)
 
 - 이 문서는 아래 Prisma 스키마를 기반으로 작성되었습니다.
 
