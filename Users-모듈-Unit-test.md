@@ -114,9 +114,7 @@ DELETE /api/users/delete (회원 탈퇴) | AuthUser('u1') | deleteMe('u1') → v
 `npm ci`
 
 - 테스트 실행
-
-`npx jest src/users/users.controller.spec.ts`
-`npx jest src/users/users.service.spec.ts`
+`npx jest src/users/users.controller.spec.ts`, `npx jest src/users/users.service.spec.ts`
 
 <img width="615" height="237" alt="스크린샷 2025-10-24 134520" src="https://github.com/user-attachments/assets/d4836710-d1be-45ec-9b0e-d72181143ee6" />
 <img width="594" height="425" alt="스크린샷 2025-10-24 134457" src="https://github.com/user-attachments/assets/d5dca80b-b8dc-4c3c-8f02-7ab1d7874a1b" />
