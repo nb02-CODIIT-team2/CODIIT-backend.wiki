@@ -87,7 +87,7 @@ POST /logout 성공 | req.user.userId = 'u1' | AuthService.logout('u1') → { me
 세션 삭제 | 'u1' | { message:'성공적으로 로그아웃되었습니다.' } | session.deleteMany({ where: { userId:'u1' } }) 호출 및 결과 메시지
 
 ---
-## 주요 검증 포인트 정리
+## 5. 주요 검증 포인트 정리
 - **AccessToken 발급**: JwtService.signAsync가 1회 호출됨을 보장
 - **RefreshToken 수명 관리**: REFRESH_EXPIRES_DAYS 기반 expiresAt: Date 저장/갱신 확인
 - **RT 로테이션**: refresh() 성공 시 session.update로 기존 RT → 새 RT로 교체
@@ -100,7 +100,7 @@ POST /logout 성공 | req.user.userId = 'u1' | AuthService.logout('u1') → { me
 - **에러 흐름**:
    - 쿠키 미존재, 세션 없음/만료, 유저 없음 → 일관된 UnauthorizedException 처리
 
-## 실행방법
+## 6. 실행방법
 - 의존성 설치
 `npm ci`
 - 테스트 실행
