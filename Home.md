@@ -25,7 +25,7 @@
 
 7. [CartItem API]()
 
-8. [Product API]()
+8. [Product API](https://github.com/nb02-CODIIT-team2/CODIIT-backend/wiki/%5BPrisma%5D-Product)
 
 9. [Category API]()
 
