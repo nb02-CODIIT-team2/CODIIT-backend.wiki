@@ -109,4 +109,4 @@ POST /logout 성공 | req.user.userId = 'u1' | AuthService.logout('u1') → { me
 
 * 주의: 서비스 테스트는 process.env.JWT_SECRET, JWT_EXPIRES_IN, REFRESH_EXPIRES_DAYS를 스펙 내에서 설정합니다.
 
-<img width="598" height="222" alt="스크린샷 2025-10-24 112406" src="https://github.com/user-attachments/assets/5c9f83f8-3d5d-4dec-aae8-8d60f6213992" />
+<img width="609" height="561" alt="스크린샷 2025-10-24 112709" src="https://github.com/user-attachments/assets/4e2168f5-982c-4a7c-8d4a-3fa716fbe4e0" />
