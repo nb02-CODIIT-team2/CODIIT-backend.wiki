@@ -13,6 +13,8 @@ PointsService | getMyPointSummary(userId), spendPointsForOrder(userId, orderId, 
 GradeService | getCurrentGrade(userId, tx?, excludeOrderId?), getEarnRate(level), getNextGradeInfo(lifetime), syncUserGrade(userId, level, tx)
 grade.util | getEarnRate(level), getGradeByAmount(amount), resolveGradeByAmount(amount), getNextGradeInfo(lifetime)
 
+---
+
 ## 2. 공통 환경 & 목(Mock)
 - 테스트 프레임워크: Jest
 - NestJS 테스트 헬퍼: @nestjs/testing
