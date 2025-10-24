@@ -63,7 +63,7 @@ POST /logout 성공 | req.user.userId = 'u1' | AuthService.logout('u1') → { me
 
 ---
 ## 4. AuthService 테스트 시나리오
-### login(email, password)
+- ### login(email, password)
 
 케이스 | DB 유저 | 비밀번호 | 기대 결과 | 검증 포인트
 -- | -- | -- | -- | --
@@ -71,7 +71,7 @@ POST /logout 성공 | req.user.userId = 'u1' | AuthService.logout('u1') → { me
 비밀번호 불일치 → Unauthorized | findUnique → 유저(해시가 다른 값) | 입력: password123! | UnauthorizedException | 예외 타입
 성공 → AT/RT 발급 + 세션 저장 | findUnique → 유저(해시 일치) | 입력: password123! | { user, accessToken:'signed.access', refreshToken: <string> } | jwt.signAsync 1회 호출, session.create 1회 호출, create.data의 userId, refreshToken, expiresAt 타입 검증
 
-### refresh(refreshToken)
+- ### refresh(refreshToken)
 
 케이스 | 세션 | 유저 | 기대 결과 | 검증 포인트
 -- | -- | -- | -- | --
@@ -80,7 +80,7 @@ POST /logout 성공 | req.user.userId = 'u1' | AuthService.logout('u1') → { me
 성공 → RT 로테이션 + AT 재발급 | 세션 존재(미만료) | 유저 존재 | { accessToken:'signed.access', refreshToken: <string> } | session.update 호출 1회, where.refreshToken = 입력 RT, data.refreshToken/data.expiresAt 타입, jwt.signAsync 1회
 세션 만료 → Unauthorized | 세션 존재(만료) | - | UnauthorizedException | 예외 타입
 
-### logout(userId)
+- ### logout(userId)
 
 케이스 | 입력 | 기대 결과 | 검증 포인트
 -- | -- | -- | --
