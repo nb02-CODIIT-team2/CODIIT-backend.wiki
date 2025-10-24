@@ -53,14 +53,14 @@ GET /api/users/me/points | req.user.userId = 'user_123' | getMyPointSummary('use
 ---
 
 ## 4. PointsService 테스트 시나리오
-### 4.1 getMyPointSummary(userId)
+### 4-1. getMyPointSummary(userId)
 
 케이스 | 사전 조건 | 기대 결과 | 핵심 검증
 -- | -- | -- | --
 유저 없음 → BadRequestException | getUserBasic → null | 예외 | 예외 타입
 성공 (요약 묶음 반환) | getUserBasic → { id, points } / getCurrentGrade → { lifetime, grade } / getEarnRate(grade) → rate / getNextGradeInfo(lifetime) → { next, need } | { points, gradeLevel: grade, lifetimePurchase: lifetime, earnRate: rate, nextGrade: next, needToNext: need } | 각 의존성 호출 인자와 조합 결과
 
-### 4.2 spendPointsForOrder(userId, orderId, amount)
+### 4-2. spendPointsForOrder(userId, orderId, amount)
 
 케이스 | 사전 조건 | 기대 결과 | 핵심 검증
 -- | -- | -- | --
@@ -69,7 +69,7 @@ amount ≤ 0 → no-op | - | 트랜잭션/차감/로그 호출 없음 | $transac
 포인트 부족 → BadRequestException | hasPointLog → false, decUserPointsIfEnough → false | 예외 | 실패 시 createPointLog 미호출
 성공 (차감 + 로그) | hasPointLog → false, decUserPointsIfEnough → true | createPointLog('u1','o1',-amount,REASON.SPEND_ORDER,tx) | 금액 음수 로그 기록, 인자 검증
 
-### 4.3 earnPointsOnPaidOrder(orderId)
+### 4-3. earnPointsOnPaidOrder(orderId)
 
 케이스 | 사전 조건 | 기대 결과 | 핵심 검증
 -- | -- | -- | --
@@ -79,7 +79,7 @@ amount ≤ 0 → no-op | - | 트랜잭션/차감/로그 호출 없음 | $transac
 성공 (적립+로그+등급 동기화) | totalPrice: 12345, getCurrentGrade('u1',tx,'o1') → 'GREEN', getEarnRate('GREEN') → 0.02 | earn = floor(12345*0.02)=246 적립/로그, getCurrentGrade 재호출 후 syncUserGrade | earn 계산, 호출 순서/인자, 동기화 대상
 earn ≤ 0 → 적립/로그 생략, 등급만 동기화 | totalPrice ≤ 0 등 | syncUserGrade만 호출 | 적립/로그 미호출
 
-### 4.4 revertOnCancel(orderId)
+### 4-4. revertOnCancel(orderId)
 
 케이스 | 사전 조건 | 기대 결과 | 핵심 검증
 -- | -- | -- | --
@@ -92,20 +92,20 @@ earnedDelta ≤ 0 → 회수 스킵, 등급만 동기화 | getEarnedDelta → 0 
 ---
 
 ## 5. GradeService 테스트 시나리오
-### 5.1 getCurrentGrade(userId, tx?, excludeOrderId?)
+### 5-1. getCurrentGrade(userId, tx?, excludeOrderId?)
 
 케이스 | 사전 조건 | 기대 결과 | 핵심 검증
 -- | -- | -- | --
 기본 tx 사용 & 등급 계산 | sumLifetime(userId, repo.prismaSvc, undefined) → lifetime / getGradeByAmount(lifetime) → level | { lifetime, grade: level } | repo의 기본 tx 사용 여부, util 호출 인자
 명시 tx/제외 주문 전달 | sumLifetime(userId, tx, excludeOrderId) | { lifetime, grade } | 전달 인자 정확성
 
-### 5.2 getEarnRate(level)
+### 5-2. getEarnRate(level)
 - grade.util.getEarnRate(level) 위임 확인 및 동일 값 반환 검증
 
-### 5.3 getNextGradeInfo(lifetime)
+### 5-3. getNextGradeInfo(lifetime)
 - grade.util.getNextGradeInfo(lifetime) 위임 확인 및 동일 객체 반환 검증
 
-### 5.4 syncUserGrade(userId, level, tx)
+### 5-4. syncUserGrade(userId, level, tx)
 - repo.saveUserGrade(userId, level, tx) 호출 검증
 
 ---
@@ -113,10 +113,10 @@ earnedDelta ≤ 0 → 회수 스킵, 등급만 동기화 | getEarnedDelta → 0 
 ## 6. grade.util 테스트 시나리오
 - 테스트는 GRADE_MAP을 minAmount 오름차순으로 정렬해 기대값 함수를 동적으로 계산한 뒤, 유틸 결과와 비교합니다.
 
-### 6.1 getEarnRate(level)
+### 6-1. getEarnRate(level)
 - 모든 등급에 대해 GRADE_MAP[level].earnRate와 동일해야 함
 
-### 6.2 getGradeByAmount(amount)
+### 6-2. getGradeByAmount(amount)
 
 케이스 | 기대
 -- | --
@@ -124,11 +124,11 @@ earnedDelta ≤ 0 → 회수 스킵, 등급만 동기화 | getEarnedDelta → 0 
 아주 큰 금액 | 최상위 등급 반환
 음수 금액 | 최소 등급으로 방어 처리
 
-### 6.3 resolveGradeByAmount(amount)
+### 6-3. resolveGradeByAmount(amount)
 
 - { level, payload }가 각각 expectedGradeByAmount(amount)와 GRADE_MAP[level]에 정확히 일치
 
-### 6.4 getNextGradeInfo(lifetime)
+### 6-4. getNextGradeInfo(lifetime)
 
 케이스 | 기대
 -- | --
