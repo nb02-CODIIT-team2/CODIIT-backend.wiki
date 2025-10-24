@@ -61,7 +61,7 @@
 ## Test
 1. **Unit test**
 
-   1-1. [Users Unit test]()
+   1-1. [Users Unit test](https://github.com/nb02-CODIIT-team2/CODIIT-backend/wiki/Users-%EB%AA%A8%EB%93%88-Unit-test)
 
    1-2. [Session Unit test](https://github.com/nb02-CODIIT-team2/CODIIT-backend/wiki/Auth-%EB%AA%A8%EB%93%88-Unit-test)
 
