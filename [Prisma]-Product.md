@@ -8,46 +8,43 @@
 
 ```prisma
 model Product {
-  id                 String      @id @default(cuid())
-  storeId            String
-  name               String
-  content            String?
-  image              String?
-  price              Int
-  discountRate       Int?
-  discountPrice      Int?
-  discountStartTime  DateTime?
-  discountEndTime    DateTime?
-  createdAt          DateTime    @default(now())
-  updatedAt          DateTime    @updatedAt
-  deletedAt          DateTime?
-  categoryId         String?
-  stocks             Stock[]
-  store              Store       @relation(fields: [storeId], references: [id])
-  category           Category?   @relation(fields: [categoryId], references: [id])
-  inquiries          Inquiry[]
-  reviews            Review[]
-  orderItems         OrderItem[]
-}
+  id                String    @id @default(cuid())
+  storeId           String
+  name              String
+  content           String?
+  image             String?
+  price             Int
+  discountPrice     Int?
+  discountRate      Int?
+  discountStartTime DateTime?
+  discountEndTime   DateTime?
+  sales             Int       @default(0)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
 
-model Stock {
-  id         String   @id @default(cuid())
-  productId  String
-  sizeId     String
-  quantity   Int
-  product    Product  @relation(fields: [productId], references: [id])
+  store        Store          @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  categoryId   String
+  category     Category       @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  stocks       Stock[]
+  reviews      Review[]
+  inquiries    Inquiry[]
+  cartItems    CartItem[]
+  orderItems   OrderItem[]
+  Notification Notification[]
 }
 
 model Category {
-  id         String   @id @default(cuid())
-  name       String   @unique
-  type       CategoryType
-  products   Product[]
+  id       String       @id @default(cuid())
+  name     CategoryType @unique
+  products Product[]
 }
 
 enum CategoryType {
   TOP
   BOTTOM
+  DRESS
+  OUTER
+  SKIRT
   SHOES
   ACC
 }
