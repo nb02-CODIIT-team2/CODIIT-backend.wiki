@@ -65,7 +65,7 @@
 
    1-2. [Session Unit test](https://github.com/nb02-CODIIT-team2/CODIIT-backend/wiki/Auth-%EB%AA%A8%EB%93%88-Unit-test)
 
-   1-3. [Point Unit test]()
+   1-3. [Point Unit test](https://github.com/nb02-CODIIT-team2/CODIIT-backend/wiki/Points-&-Grade-%EB%AA%A8%EB%93%88-Unit-test)
 
    1-4. [Store Unit test]()
 
