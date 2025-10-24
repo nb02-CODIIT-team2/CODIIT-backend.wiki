@@ -150,9 +150,10 @@ earnedDelta ≤ 0 → 회수 스킵, 등급만 동기화 | getEarnedDelta → 0 
  `npm ci`
 
 - 테스트 실행
-```
-npx jest src/points/points.controller.spec.ts
-npx jest src/points/points.service.spec.ts
-npx jest src/grades/grade.service.spec.ts
-npx jest src/grades/grade.util.spec.ts
-```
+`npx jest src/points/points.controller.spec.ts`
+`npx jest src/points/points.service.spec.ts`
+`npx jest src/grades/grade.service.spec.ts`
+`npx jest src/grades/grade.util.spec.ts`
+
+<img width="669" height="664" alt="스크린샷 2025-10-24 160615" src="https://github.com/user-attachments/assets/861a670f-2652-4a58-8bdb-6f7f527daeeb" />
+<img width="639" height="666" alt="스크린샷 2025-10-24 160830" src="https://github.com/user-attachments/assets/fd879c55-d528-452f-9471-47eb2b1a36ed" />
