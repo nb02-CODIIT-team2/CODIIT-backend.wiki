@@ -21,7 +21,7 @@
 
 5. [FavoriteStore API]()
 
-6. [Cart API]()
+6. [Cart API](https://github.com/nb02-CODIIT-team2/CODIIT-backend/wiki/%5BPrisma%5D-Cart)
 
 7. [CartItem API]()
 
