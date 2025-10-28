@@ -1,22 +1,22 @@
-# 🧪 Review 모듈 유닛 테스트 문서
+# Review 모듈 유닛 테스트 문서
 
-## 📘 개요
+## 개요
 리뷰(Review) 모듈의 유닛 테스트는 **구매자만 리뷰를 작성할 수 있고**, **작성자 본인만 수정/삭제할 수 있도록 권한을 검증**합니다.  
 테스트를 통해 **컨트롤러와 서비스 계층의 입력·출력, 예외 처리, 비즈니스 로직이 정상적으로 동작하는지** 확인합니다.
 
 ---
 
-## 🧩 테스트 대상
+## 테스트 대상
 
-### **ReviewController**
+### ReviewController
 - 리뷰 **생성, 조회, 수정, 삭제 API**의 요청/응답 및 예외 처리 검증
 
-### **ReviewService**
+### ReviewService
 - **구매 여부**, **중복 리뷰 방지**, **권한 체크** 등 핵심 비즈니스 로직 검증
 
 ---
 
-## ⚙️ 테스트 환경
+## 테스트 환경
 - **테스트 프레임워크:** Jest  
 - **Nest TestingModule** 사용  
 - 각 테스트마다 `jest.clearAllMocks()`로 독립성 유지  
@@ -25,9 +25,9 @@
 
 ---
 
-## 🧾 주요 테스트 시나리오
+## 주요 테스트 시나리오
 
-### 1️⃣ 리뷰 생성
+### 1. 리뷰 생성
 **성공**
 - 구매한 상품에 대한 리뷰를 작성하면 정상 생성  
 - `createReview(userId, productId, rating, content)` 호출 확인  
@@ -35,7 +35,6 @@
 **실패**
 - 구매하지 않은 상품 → `UnauthorizedException`  
 - 이미 작성된 리뷰가 존재 → `UnauthorizedException`  
-
 ```
 // 정상적인 리뷰 생성
 const createDto = { userId, productId, rating: 5, content: 'Great product!' };
@@ -66,10 +65,9 @@ await expect(service.createReview(createDto)).rejects.toThrow(
   new UnauthorizedException('이미 리뷰를 작성한 상품입니다.'),
 );
 ```
-
 ---
 
-### 2️⃣ 리뷰 목록 조회
+### 2. 리뷰 목록 조회
 **성공**
 - 특정 상품의 리뷰 목록을 정상 반환  
 - 쿼리 파라미터(`limit`, `page`) 파싱 및 기본값 검증  
@@ -98,15 +96,16 @@ await expect(service.findAllByProductId(productId, query)).rejects.toThrow(
   new NotFoundException('요청한 리소스를 찾을 수 없습니다.'),
 );
 ```
+
 ---
 
-### 3️⃣ 리뷰 단건 조회
+### 3. 리뷰 단건 조회
 **성공**
 - 본인 리뷰를 정상적으로 조회  
 
 **실패**
 - 존재하지 않는 리뷰 → `NotFoundException`  
-- 다른 사용자의 리뷰 접근 → `UnauthorizedException` 
+- 다른 사용자의 리뷰 접근 → `UnauthorizedException`  
 ```
 // 정상적인 리뷰 단건 조회
 const mockReview = { id: reviewId, userId, rating: 5 };
@@ -132,7 +131,7 @@ await expect(service.findReviewById(userId, reviewId)).rejects.toThrow(
 
 ---
 
-### 4️⃣ 리뷰 수정
+### 4. 리뷰 수정
 **성공**
 - 본인 리뷰를 정상 수정  
 - 일부 필드만 변경도 가능  
@@ -172,14 +171,13 @@ await expect(service.updateReview(userId, reviewId, updateDto)).rejects.toThrow(
 ```
 ---
 
-### 5️⃣ 리뷰 삭제
+### 5. 리뷰 삭제
 **성공**
 - 본인 리뷰 정상 삭제  
 
 **실패**
 - 존재하지 않는 리뷰 삭제 → `NotFoundException`  
 - 타인 리뷰 삭제 → `UnauthorizedException`  
-
 ```
 // 정상적인 리뷰 삭제
 const existingReview = { id: reviewId, userId, rating: 5 };
@@ -206,9 +204,11 @@ await expect(service.deleteReview(userId, reviewId)).rejects.toThrow(
   new UnauthorizedException('인증이 필요합니다.'),
 );
 ```
+
+
 ---
 
-## 🧱 테스트 코드 구조
+## 테스트 코드 구조
 - Jest 기반으로 **컨트롤러/서비스 각각 독립 테스트**  
 - **Mock Repository, Mock Service**를 통해 외부 의존성 제거  
 - 각 메서드별로 **성공/실패 케이스를 분리하여 검증**  
@@ -216,7 +216,7 @@ await expect(service.deleteReview(userId, reviewId)).rejects.toThrow(
 
 ---
 
-## 🔍 검증 포인트 요약
+## 검증 포인트 요약
 | 구분 | 검증 항목 |
 |------|------------|
 | **권한 검증** | 구매자만 생성, 본인만 수정/삭제 가능 |
@@ -227,7 +227,7 @@ await expect(service.deleteReview(userId, reviewId)).rejects.toThrow(
 
 ---
 
-## ✅ 결론
+## 결론
 Review 모듈의 유닛 테스트는  
 - **구매 여부**, **리뷰 중복**, **권한 처리** 등 핵심 로직을 사전에 검증하고,  
 - **예외 케이스를 명확히 테스트**하여  
