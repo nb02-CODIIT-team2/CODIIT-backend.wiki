@@ -41,7 +41,7 @@
 
 15. [Notification API]()
 
-16. [Review API]()
+16. [Review API](https://github.com/nb02-CODIIT-team2/CODIIT-backend/wiki/%5BPrisma%5D-Review)
 
 17. [Inquiry API]()
 
