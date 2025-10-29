@@ -1,4 +1,4 @@
-## 1. Review API 문서 (기반 스키마: Inquiry)
+## 1. Inquiry API 문서 (기반 스키마: Inquiry)
 
 - 이 문서는 아래 Prisma 스키마를 기반으로 작성되었습니다.
 
