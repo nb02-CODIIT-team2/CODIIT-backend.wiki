@@ -49,7 +49,7 @@
 ---
 
 ## Handler
-1. [Controller Method]()
+1. [Controller Method](https://github.com/nb02-CODIIT-team2/CODIIT-backend/wiki/controller-method-%EC%98%88%EC%8B%9C)
 
 ---
 
