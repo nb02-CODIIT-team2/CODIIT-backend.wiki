@@ -83,9 +83,7 @@
 
    1-11. [Review Unit test](https://github.com/nb02-CODIIT-team2/CODIIT-backend/wiki/Review-Unit-test)
 
-   1-12. [Inquiry Unit test]()
-
-   1-13. [Answer Unit test]()
+   1-12. [Inquiry Unit test](https://github.com/nb02-CODIIT-team2/CODIIT-backend/wiki/Inquiry-Unit-test)
 
 ---
 
