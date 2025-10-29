@@ -43,9 +43,9 @@
 
 16. [Review API](https://github.com/nb02-CODIIT-team2/CODIIT-backend/wiki/%5BPrisma%5D-Review)
 
-17. [Inquiry API]()
+17. [Inquiry API](https://github.com/nb02-CODIIT-team2/CODIIT-backend/wiki/%5BPrisma%5D-Inquiry)
 
-18. [Answer API]()
+18. [Answer API](https://github.com/nb02-CODIIT-team2/CODIIT-backend/wiki/%5BPrisma%5D-Answer)
 ---
 
 ## Handler
