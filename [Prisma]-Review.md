@@ -46,7 +46,7 @@ model Review {
 
 ### [DELETE] 리뷰 삭제
 - URL: http://localhost:3001/api/review/:reviewId
-- 설명: 장바구니에서 특정 아이템을 삭제합니다.
+- 설명: 작성한 리뷰를 삭제합니다.
 - 예시:
 <img width="1105" height="724" alt="리뷰 삭제 api" src="https://github.com/user-attachments/assets/73e3d78a-06b3-4dab-ab09-24a48cbdbe6c" />
 
