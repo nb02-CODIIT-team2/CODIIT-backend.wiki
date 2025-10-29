@@ -49,7 +49,7 @@
 ---
 
 ## Handler
-1. [Controller method]()
+1. [Controller Method]()
 
 ---
 
