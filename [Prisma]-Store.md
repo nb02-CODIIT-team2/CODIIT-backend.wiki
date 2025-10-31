@@ -60,7 +60,7 @@ model FavoriteStore {
 
 ### [GET] 내 스토어 상세 조회
 - URL: http://localhost:3000/api/stores/detail/my
-- 설명: 판매자의 스토어 상세 조회 입니다.
+- 설명: 판매자의 스토어 상세 조회 입니다.(내 스토어 관리자 페이지)
 - 예시:
 <img width="834" height="500" alt="스크린샷 2025-10-31 오전 9 59 12" src="https://github.com/user-attachments/assets/de9871fb-7d68-4a0c-9a44-b17c4728a417" />
 
