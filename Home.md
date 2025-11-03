@@ -17,7 +17,7 @@
 
 3. [PointTransaction API](https://github.com/nb02-CODIIT-team2/CODIIT-backend/wiki/%5BPrisma%5D-Points)
 
-4. [Store API]()
+4. [Store API](https://github.com/nb02-CODIIT-team2/CODIIT-backend/wiki/%5BPrisma%5D-Store)
 
 5. [FavoriteStore API]()
 
