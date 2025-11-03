@@ -39,7 +39,7 @@
 
 14. [OrderItem API]()
 
-15. [Notification API]()
+15. [Notification API](https://github.com/nb02-CODIIT-team2/CODIIT-backend/wiki/%5BPrisma%5D-Notification)
 
 16. [Review API](https://github.com/nb02-CODIIT-team2/CODIIT-backend/wiki/%5BPrisma%5D-Review)
 
